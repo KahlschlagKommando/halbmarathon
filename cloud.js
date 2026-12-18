@@ -20,3 +20,4 @@ async function resolve(useCloud){if(busy||!session||!confirm('Vorher eine Sicher
 async function logout(){if(busy)return;if(snapshot()!==baseline){status('Bitte zuerst synchronisieren oder Sicherung exportieren. Abmeldung bei ungesicherten Änderungen gesperrt.');return;}if(!confirm('Abmelden und lokale Trainingskopie auf diesem Gerät entfernen?'))return;try{await token();await req('/auth/v1/logout','POST');store.removeItem('hm-session');store.removeItem('hm-sync');store.removeItem('hm2027');location.reload();}catch(e){status(e.message);}}
 window.hmLogin=login;window.hmSync=sync;window.hmResolve=resolve;window.hmLogout=logout;let original=save;save=function(){original();if(session){clearTimeout(timer);timer=setTimeout(sync,1500);}};window.addEventListener('online',sync);setInterval(()=>{if(navigator.onLine)sync()},60000);ui();if(session&&navigator.onLine)sync();
 })();
+

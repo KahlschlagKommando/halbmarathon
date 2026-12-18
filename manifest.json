@@ -1,12 +1,12 @@
 {
   "id": "./",
-  "name": "Halbmarathon 2027",
-  "short_name": "Halbmarathon",
+  "name": "Alina & Max – Halbmarathon 2027",
+  "short_name": "Alina & Max",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#10151d",
-  "theme_color": "#10151d",
+  "background_color": "#080b12",
+  "theme_color": "#080b12",
   "lang": "de",
   "icons": [
     {
